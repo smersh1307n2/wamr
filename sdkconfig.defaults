@@ -1,0 +1,7 @@
+CONFIG_FREERTOS_USE_TRACE_FACILITY=y
+# CONFIG_ESP_SYSTEM_MEMPROT_FEATURE is not set
+
+# Увеличен стек FreeRTOS timer daemon task для вызова WAMR из callback.
+# По умолчанию 2048 — недостаточно для wasm_runtime_call_indirect() +
+# WAMR интерпретатора. Без этого: "native stack overflow" в timer callback.
+CONFIG_FREERTOS_TIMER_TASK_STACK_DEPTH=8192
